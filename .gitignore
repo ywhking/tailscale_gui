@@ -1,0 +1,249 @@
+# ============================================================================
+# Tailscale GUI - .gitignore
+# ============================================================================
+
+# ============================================================================
+# Flutter / Dart
+# ============================================================================
+# 构建输出
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+/build/
+
+# Flutter 特定文件
+**/doc/api/
+**/ios/Flutter/.last_build_id
+flutter_*.png
+linked_*.ds
+unlinked.ds
+unlinked_spec.ds
+
+# 符号化和混淆
+app.*.symbols
+app.*.map.json
+
+# 依赖锁定（团队开发时建议提交，个人开发可忽略）
+# pubspec.lock
+
+# ============================================================================
+# Go
+# ============================================================================
+# Go 编译输出（保留项目中的共享库用于开发）
+*.exe
+*.dll
+*.dylib
+*.so
+!linux/libtailscale.so
+!windows/tailscale.dll
+!macos/libtailscale.dylib
+
+# Go 模块缓存（保留 go.mod，忽略缓存）
+# go.sum 应该提交，不要忽略
+vendor/
+
+# Go 测试输出
+*.test
+*.out
+coverage.out
+coverage.html
+
+# ============================================================================
+# IDE / 编辑器
+# ============================================================================
+# IntelliJ / Android Studio
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# VS Code（如果需要提交配置，注释掉下面这行）
+.vscode/
+*.code-workspace
+
+# Xcode
+xcuserdata/
+*.xcscmblueprint
+*.xccheckout
+DerivedData/
+*.moved-aside
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+
+# Android Studio
+local.properties
+.gradle/
+**/android/**/gradle-wrapper.jar
+**/android/.gradle
+**/android/captures/
+**/android/gradlew
+**/android/gradlew.bat
+**/android/key.properties
+**/android/local.properties
+**/android/**/GeneratedPluginRegistrant.java
+
+# Android 构建输出
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# ============================================================================
+# 操作系统
+# ============================================================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+.nfs*
+
+# ============================================================================
+# 项目特定
+# ============================================================================
+# 日志文件
+*.log
+logs/
+
+# 临时文件
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# 备份文件
+*.bak
+*.backup
+
+# 生成的头文件（由 Go 编译自动生成，不需要提交）
+linux/libtailscale.h
+windows/tailscale.h
+macos/libtailscale.h
+
+# 打包输出
+dist/
+release/
+*.AppImage
+*.dmg
+*.deb
+*.rpm
+*.snap
+*.flatpak
+*.msix
+
+# 分发安装包
+installers/
+
+# ============================================================================
+# 安全敏感文件（永远不要提交！）
+# ============================================================================
+# 证书和密钥
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.der
+credentials.json
+service-account.json
+*.keystore
+*.jks
+key.properties
+
+# 环境变量文件（可能包含敏感信息）
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+.env.staging
+
+# API 密钥和令牌
+*.apikey
+*.token
+*.secret
+
+# ============================================================================
+# 测试
+# ============================================================================
+# 测试覆盖率
+coverage/
+.test_coverage.dart
+lcov.info
+
+# 测试数据
+**/test/data/temp/
+**/test/fixtures/temp/
+
+# 集成测试输出
+/integration_test/screenshots/
+/integration_test/videos/
+
+# ============================================================================
+# 文档生成
+# ============================================================================
+# 生成的文档
+doc/api/
+doc/generated/
+site/
+
+# ============================================================================
+# 其他
+# ============================================================================
+# 合并冲突文件
+*.orig
+
+# 杂项
+.directory
+*.class
+*.jar
+migrate_working_dir/
+.history
+.svn/
+.atom/
+.buildlog/
+
+# ============================================================================
+# 注释说明
+# ============================================================================
+# 重要提示：
+# 1. go.sum 文件应该提交到版本控制，不要忽略
+# 2. pubspec.lock 建议团队开发时提交，确保依赖版本一致
+# 3. linux/libtailscale.so 等共享库保留在仓库供开发使用
+# 4. 生产环境的共享库应该通过 CI/CD 构建，不要提交构建产物
